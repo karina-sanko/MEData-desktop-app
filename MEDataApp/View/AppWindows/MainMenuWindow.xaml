@@ -1,0 +1,157 @@
+﻿<Window x:Class="MEDataApp.View.AppWindows.MainMenuWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MEDataApp.View.AppWindows"
+        xmlns:pages="clr-namespace:MEDataApp.View.Pages"
+        xmlns:vm="clr-namespace:MEDataApp.ViewModel"
+        mc:Ignorable="d"
+        Title="MEData" Height="450" Width="800"
+        WindowState="Maximized"
+        FontFamily="{StaticResource BaseFontFamily}"
+        Background="{StaticResource backgroundColor}">
+    <Window.Resources>
+        <Style TargetType="Button" x:Key="NavButtonStyle" BasedOn="{StaticResource LightButtonStyle}">
+            <Setter Property="Height" Value="60"/>
+            <Setter Property="FontFamily" Value="{StaticResource HeaderFontFamily}"/>
+            <Setter Property="FontSize" Value="19"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Margin" Value="2"/>
+            <Setter Property="BorderThickness" Value="3"/>
+        </Style>
+
+        <Style TargetType="Button" x:Key="SubNavButtonStyle" BasedOn="{StaticResource LightButtonStyle}">
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="FontFamily" Value="{StaticResource HeaderFontFamily}"/>
+            <Setter Property="FontSize" Value="19"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="10 0"/>
+            <Setter Property="Margin" Value="10 2"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderThickness" Value="3"/>
+        </Style>
+
+        <Style TargetType="Button" x:Key="MenuButtonStyle" BasedOn="{StaticResource BlackButtonStyle}">
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="Width" Value="50"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="20"/>
+
+        </Style>
+
+    </Window.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.ColumnSpan="2" Background="{StaticResource buttonsColor}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="50"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="50"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Content="☰"
+                Style="{StaticResource MenuButtonStyle}"
+                Click="MenuButton_Click"
+                ToolTip="Відкрити навігацію"/>
+
+            <Button Visibility="{Binding IsVisibleHomePropertiesBTN}" 
+                    Grid.Column="2" Content="✎" Style="{StaticResource MenuButtonStyle}" 
+                    Foreground="{StaticResource superAccentColor}"
+                    FontSize="22"
+                    ToolTip="Налаштувати головну сторінку"
+                    Command="{Binding OpenHomePagePropertiesCommand}"/>
+
+            <Button Grid.Column="4" Content="☻" Style="{StaticResource MenuButtonStyle}" 
+                    Foreground="{StaticResource superAccentColor}"
+                    FontSize="25"
+                    ToolTip="Відкрити акаунт"
+                    Command="{Binding OpenUserAccountCommand}"/>
+        </Grid>
+
+        <ContentControl Focusable="False" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                    Content="{Binding CurrentViewModel}" Margin="40 20">
+            <ContentControl.Resources>
+                <DataTemplate DataType="{x:Type vm:HomePageVM}">
+                    <pages:HomePageControl />
+                </DataTemplate>
+                <DataTemplate DataType="{x:Type vm:PhysioMetricVM}">
+                    <pages:PhysioMetricPageControl />
+                </DataTemplate>
+                <DataTemplate DataType="{x:Type vm:MentalMetricVM}">
+                    <pages:MentalMetricPageControl />
+                </DataTemplate>
+                <DataTemplate DataType="{x:Type vm:SymptomMetricVM}">
+                    <pages:SymptomMetricPageControl />
+                </DataTemplate>
+                <DataTemplate DataType="{x:Type vm:PainMetricVM}">
+                    <pages:PainPageControl />
+                </DataTemplate>
+                <DataTemplate DataType="{x:Type vm:ReportPropertiesVM}">
+                    <pages:ReportPropertiesControl />
+                </DataTemplate>
+            </ContentControl.Resources>
+        </ContentControl>
+
+        <Grid Grid.Row="1" Grid.Column="0" Width="400"
+              Name="gridMenu"
+              Visibility="Collapsed"
+              Background="{StaticResource primaryColor}">
+            <Border BorderBrush="{StaticResource borderColor}" BorderThickness="0 3 3 0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel VerticalAlignment="Top" Margin="5">
+                        <Button x:Name="btnHome" 
+                                Style="{StaticResource NavButtonStyle}"
+                                Content="Головна сторінка" 
+                                Command="{Binding OpenHomePageCommand}"
+                                Click="NavButtons_Click"/>
+                        <Button Style="{StaticResource NavButtonStyle}"
+                                Content="Моніторинг здоров'я"
+                                Click="HealthTrackingBtn_Click"/>
+                        <StackPanel x:Name="spHealthTrackingBtns">
+                            <Button x:Name="btnPhysioMetric" 
+                                    Style="{StaticResource SubNavButtonStyle}"
+                                    Content="Вимірювані показники"
+                                    Command="{Binding OpenPhysioMetricPageCommand}"
+                                    Click="NavButtons_Click"/>
+                            <Button x:Name="btnMentalMetric" 
+                                    Style="{StaticResource SubNavButtonStyle}"
+                                    Content="Психічний стан"
+                                    Command="{Binding OpenMentalMetricPageCommand}"
+                                    Click="NavButtons_Click"/>
+                            <Button x:Name="btnGeneralState" 
+                                    Style="{StaticResource SubNavButtonStyle}"
+                                    Content="Симптоми"
+                                    Command="{Binding OpenSymptomPageCommand}"
+                                    Click="NavButtons_Click"/>
+                            <Button x:Name="btnPain" 
+                                    Style="{StaticResource SubNavButtonStyle}"
+                                    Content="Біль"
+                                    Command="{Binding OpenPainPageCommand}"
+                                    Click="NavButtons_Click"/>
+                        </StackPanel>
+                        <Button x:Name="btnReport" 
+                                Style="{StaticResource NavButtonStyle}"
+                                Content="Звіт"
+                                Command="{Binding OpenReportPageCommand}"
+                                Click="NavButtons_Click"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+        </Grid>
+
+    </Grid>
+</Window>

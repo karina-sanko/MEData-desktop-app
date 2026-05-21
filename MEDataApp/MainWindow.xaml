@@ -1,0 +1,83 @@
+﻿<Window x:Class="MEDataApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MEDataApp"
+        xmlns:view="clr-namespace:MEDataApp.View.UserControls"
+        mc:Ignorable="d" 
+        Title="Вхід" Height="500" Width="700"
+        MinHeight="470" MinWidth="610"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource backgroundColor}">
+    <Window.Resources>
+        <Style TargetType="Button" x:Key="AddNewAccountButtonStyle" BasedOn="{StaticResource BlackButtonStyle}">
+            <Setter Property="FontSize" Value="19"/>
+            <Setter Property="FontFamily" Value="{StaticResource HeaderFontFamily}"/>
+            <Setter Property="Background" Value="{StaticResource buttonsColor}"/>
+            <Style.Resources>
+                <Style TargetType="{x:Type Border}">
+                    <Setter Property="CornerRadius" Value="10"/>
+                </Style>
+            </Style.Resources>
+        </Style>
+        <Style TargetType="Button" BasedOn="{StaticResource LightButtonStyle}">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontFamily" Value="{StaticResource HeaderFontFamily}"/>
+        </Style>
+        <Style x:Key="ScrollContainerStyle" TargetType="Border">
+            <Setter Property="CornerRadius" Value="10,0,0,10"/>
+            <Setter Property="BorderBrush" Value="{StaticResource borderColor}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+        <Style x:Key="TitleTextStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="19"/>
+            <Setter Property="FontFamily" Value="{StaticResource HeaderFontFamily}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="Margin" Value="0,0,0,30"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="500"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="1" VerticalAlignment ="Center">
+            <TextBlock 
+                Style="{StaticResource TitleTextStyle}"
+                VerticalAlignment="Center"
+                TextAlignment="Center"
+                Text="Привіт!!! Як себе почуваєте? Оберіть акаунт для внесення запису!" />
+
+            <Border Height="245" Style="{StaticResource ScrollContainerStyle}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="10">
+                    <ItemsControl Focusable="False" ItemsSource="{Binding UserAccountButtons}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <view:AccountButtonControl />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Border>
+
+            <!--Кнопка знизу-->
+            <Button Content="Додати новий" 
+                    Height="60" 
+                    Style="{StaticResource AddNewAccountButtonStyle}" 
+                    Command="{Binding AddNewAccountCommand}"/>
+        </StackPanel>
+    </Grid>
+</Window>

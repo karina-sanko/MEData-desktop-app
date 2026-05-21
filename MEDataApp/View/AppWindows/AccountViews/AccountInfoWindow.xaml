@@ -1,0 +1,170 @@
+﻿<Window x:Class="MEDataApp.View.AppWindows.AccountViews.AccountInfoWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MEDataApp.View.AppWindows.AccountViews"
+        mc:Ignorable="d" Loaded="Window_Loaded" WindowStartupLocation="CenterScreen" WindowState="Maximized"
+        Title="Інформація про акаунт" Height="600" Width="900" Background="{StaticResource backgroundColor}" FontFamily="{StaticResource BaseFontFamily}">
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource HeaderFontFamily}" />
+            <Setter Property="FontSize" Value="19" />
+        </Style>
+        <Style TargetType="Button" BasedOn="{StaticResource LightButtonStyle}">
+            <Setter Property="FontFamily" Value="{StaticResource HeaderFontFamily}" />
+            <Setter Property="FontSize" Value="19" />
+        </Style>
+        <Style TargetType="Button" x:Key="BlackButton" BasedOn="{StaticResource BlackButtonStyle}">
+            <Setter Property="FontFamily" Value="{StaticResource HeaderFontFamily}" />
+            <Setter Property="FontSize" Value="19" />
+        </Style>
+    </Window.Resources>
+    <Grid Margin="20">
+        <ScrollViewer>
+            <StackPanel>
+                <Border AutomationProperties.Name="Блок інформації про користувача" 
+                    Padding="10" Background="{StaticResource primaryColor}" BorderBrush="{StaticResource borderColor}" BorderThickness="2">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Height="60" Width="60" AutomationProperties.Name="Зображення користувача" 
+                                    CornerRadius="10" Margin="0 0 10 0"
+                                    Background="{Binding InfoUser.UserColorAvatar}"
+                                    BorderBrush="{StaticResource borderColor}" BorderThickness="1">
+                                <TextBlock Text="{Binding InfoUser.UserAvatar}" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="22"/>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock>
+                                        <Run Text="{Binding InfoUser.UserName}"/>
+                                        <Run Text=", "/>
+                                        <Run Text="{Binding InfoUser.UserBirthday, StringFormat= dd.MM.yyyy}"/>
+                                </TextBlock>
+                                <TextBlock FontSize="17">
+                                        <Run Text="{Binding InfoUser.UserSex}"/>
+                                        <Run Text=", "/>
+                                        <Run Text="{Binding InfoUser.UserBloodType}"/>
+                                        <Run Text="група крові"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </StackPanel>
+                        <Button AutomationProperties.Name="Редагувати інформацію про акаунт" 
+                                Grid.Column="1" Width="200" Height="40" Content="Редагувати" 
+                                Command="{Binding EditAccountCommand}"
+                                Style="{StaticResource BlackButton}"/>
+                    </Grid>
+                </Border>
+                <Border Padding="10" Background="{StaticResource primaryColor}" 
+                        BorderBrush="{StaticResource borderColor}" BorderThickness="2" Margin="0 20">
+                    <AutomationProperties.Name>
+                        <MultiBinding StringFormat="Блок інформації про погані звички: {0}">
+                            <Binding Path="InfoUser.GetStringBadHabits"/>
+                        </MultiBinding>
+                    </AutomationProperties.Name>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="Погані звички" VerticalAlignment="Center"/>
+                        <Button AutomationProperties.Name="Редагувати інформацію про погані звички" 
+                                HorizontalAlignment="Right" Width="200" Height="30" Content="Редагувати" Style="{StaticResource BlackButton}"
+                                Command="{Binding ManadgeBadHabitsCommand}"/>
+
+                        <ItemsControl Focusable="False" Grid.Row="1" 
+                                      ItemsSource="{Binding InfoUser.UserBadHabits}" Padding="0 10 5 0" Margin="0 10 0 0">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="Black" 
+                                            BorderThickness="1"
+                                            Background="White"
+                                            CornerRadius="10"
+                                            Margin="0 0 10 10"
+                                            Padding="10 5">
+                                        <TextBlock Text="{Binding Name}" FontSize="18"/>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                </Border>
+                <Border Padding="10" Background="{StaticResource primaryColor}" 
+                        BorderBrush="{StaticResource borderColor}" BorderThickness="2" Margin="0 0 0 20">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="Алергії і непереносимості" VerticalAlignment="Center"/>
+                        <Button AutomationProperties.Name="Редагувати інформацію про алергії і непереносимості" 
+                                HorizontalAlignment="Right" Width="200" Height="30" 
+                                Content="Редагувати" Style="{StaticResource BlackButton}"
+                                Command="{Binding ManadgeIntoleranseCommand}"/>
+                        <ItemsControl Focusable="False" Grid.Row="1" 
+                                      ItemsSource="{Binding InfoUser.UserIntoleranses}" Margin="0 10 0 0" Padding="0 10 5 0">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="Black" 
+                                            BorderThickness="1"
+                                            Background="White"
+                                            CornerRadius="10"
+                                            Margin="0 0 10 10"
+                                            Padding="10 5">
+                                        <TextBlock Text="{Binding Name}" FontSize="18"/>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                </Border>
+                <Border Padding="10" Background="{StaticResource primaryColor}" 
+                        BorderBrush="{StaticResource borderColor}" BorderThickness="2" Margin="0 0 0 20">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="Довготривалі хвороби" VerticalAlignment="Center"/>
+                        <Button AutomationProperties.Name="Редагувати інформацію про хвороби" 
+                                HorizontalAlignment="Right" Width="200" Height="30" Content="Редагувати" Style="{StaticResource BlackButton}"
+                                Command="{Binding ManadgeSicknessCommand}"/>
+                        <ItemsControl Focusable="False" 
+                                      Grid.Row="1" ItemsSource="{Binding InfoUser.UserSicknesses}" 
+                                      Padding="0 10 5 0" Margin="0 10 0 0">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="Black" 
+                                                BorderThickness="1"
+                                                Background="White"
+                                                CornerRadius="10"
+                                                Margin="0 0 10 10"
+                                                Padding="10 5">
+                                        <TextBlock Text="{Binding Name}" FontSize="18"/>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

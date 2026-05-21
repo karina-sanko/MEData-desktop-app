@@ -1,0 +1,146 @@
+﻿<Window x:Class="MEDataApp.View.AppWindows.PhysioViews.PhysioInfoWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MEDataApp.View.AppWindows.PhysioViews"
+        mc:Ignorable="d"
+        FontFamily="{StaticResource BaseFontFamily}"
+        Title="Додати запис" SizeToContent="Height" Width="720" 
+        Background="{StaticResource backgroundColor}"
+        ResizeMode="NoResize" WindowStartupLocation="CenterScreen" Loaded="Window_Loaded">
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontFamily" Value="{StaticResource HeaderFontFamily}"/>
+        </Style>
+        <Style x:Key="ComboBoxExtendedStyle" TargetType="ComboBox" BasedOn="{StaticResource ComboBoxBaseStyle}">
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="Height" Value="35"/>
+        </Style>
+        <Style TargetType="ComboBoxItem" BasedOn="{StaticResource ComboBoxItemBaseStyle}">
+            <Setter Property="Width" Value="250"/>
+            <Setter Property="Padding" Value="10"/>
+        </Style>
+        <Style x:Key="TimeComboBoxItemStyle" TargetType="ComboBoxItem" BasedOn="{StaticResource ComboBoxItemBaseStyle}">
+            <Setter Property="Width" Value="60"/>
+            <Setter Property="Padding" Value="10"/>
+        </Style>
+        <Style TargetType="Button" BasedOn="{StaticResource LightButtonStyle}">
+            <Setter Property="FontFamily" Value="{StaticResource HeaderFontFamily}" />
+            <Setter Property="FontSize" Value="19" />
+        </Style>
+        <Style TargetType="DataGridCell">
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Style.Triggers>
+                <Trigger Property="IsSelected"
+                        Value="True">
+                    <Setter Property="Background" Value="White"/>
+                    <Setter Property="Foreground" Value="Black"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style TargetType="TextBlock" x:Key="HCenterCellTextStyle" BasedOn="{StaticResource CenterCellTextStyle}">
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+        </Style>
+        <Style TargetType="DatePicker" x:Key="DatePickerStyle" BasedOn="{StaticResource BaseDatePickerStyle}">
+            <Setter Property="Height" Value="40" />
+            <Setter Property="Width" Value="180" />
+            <Setter Property="FontFamily" Value="{StaticResource HeaderFontFamily}" />
+            <Setter Property="FontSize" Value="19" />
+        </Style>
+        <Style TargetType="Calendar" x:Key="CalendarStyle" BasedOn="{StaticResource BaseCalendarStyle}">
+            <Setter Property="CalendarButtonStyle" Value="{StaticResource BaseCalendarButtonStyle}" />
+            <Setter Property="CalendarDayButtonStyle" Value="{StaticResource BaseCalendarDayButtonStyle}" />
+        </Style>
+        <Style x:Key="NonFocusableTextStyle" TargetType="TextBlock" BasedOn="{StaticResource HCenterCellTextStyle}">
+            <Setter Property="Focusable" Value="False"/>
+        </Style>
+        <Style x:Key="NonFocusableCellStyle" TargetType="DataGridCell">
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="IsTabStop" Value="False"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Style.Triggers>
+                <Trigger Property="IsSelected"
+                        Value="True">
+                    <Setter Property="Background" Value="White"/>
+                    <Setter Property="Foreground" Value="Black"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+    </Window.Resources>
+    <Grid KeyboardNavigation.TabNavigation="Continue"
+          KeyboardNavigation.DirectionalNavigation="Contained">
+        <StackPanel Margin="30">
+            <TextBlock Text="Показники для оцінки" Margin="0 0 0 10"/>
+            <DataGrid Style="{StaticResource BaseDataGridStyle}"
+                      IsReadOnly="False"
+                      Background="White"
+                      Height="Auto"
+                      MaxHeight="200"
+                      AutoGenerateColumns="False" 
+                      ItemsSource="{Binding CurrentPhysioNote.PhysioProperties}"
+                      VirtualizingPanel.IsVirtualizing="False"
+                      EnableRowVirtualization="False"
+                      EnableColumnVirtualization="False"
+                      CanUserAddRows="False">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Показник" 
+                                        ElementStyle="{StaticResource NonFocusableTextStyle}"
+                                        CellStyle="{StaticResource NonFocusableCellStyle}"
+                                        Width="Auto"
+                                        Binding="{Binding PMPropertyName}" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="Значення" 
+                                        ElementStyle="{StaticResource HCenterCellTextStyle}"
+                                        Width="*" 
+                                        Binding="{Binding Point}"/>
+                    <DataGridTextColumn Header="Одиниці" 
+                                        ElementStyle="{StaticResource NonFocusableTextStyle}"
+                                        CellStyle="{StaticResource NonFocusableCellStyle}"
+                                        Width="Auto" 
+                                        Binding="{Binding PMUnit}" IsReadOnly="True"/>
+                </DataGrid.Columns>
+            </DataGrid>
+            <TextBlock Text="Додатковий коментар (не обов'язково)" Margin="0 20 0 10"/>
+            <TextBox Text="{Binding CurrentPhysioNote.Comments, Mode=TwoWay}"
+                    Height="100" 
+                    Padding="5"
+                    TextWrapping="Wrap"
+                    FontSize="18"/>
+            <TextBlock Text="Дата і час" Margin="0 10 0 0"/>
+            <CheckBox Content="{Binding CheckBoxText}"          
+                      Focusable="True"
+                      IsTabStop="True"
+                      IsChecked="{Binding IsCurrentTimeChecked, Mode=TwoWay}" 
+                      FontFamily="{StaticResource BaseFontFamily}" Margin="0 10 0 0"
+                      Checked="CheckBox_Checked"
+                      Unchecked="CheckBox_Unchecked">
+                <CheckBox.LayoutTransform>
+                    <ScaleTransform ScaleX="1.5" ScaleY="1.5"/>
+                </CheckBox.LayoutTransform>
+            </CheckBox>
+            <StackPanel Orientation="Horizontal" Margin="0 10 0 0" Visibility="Collapsed" Name="spDate">
+                <DatePicker SelectedDate="{Binding SelectedDate, Mode=TwoWay}"
+                        CalendarStyle="{StaticResource CalendarStyle}"
+                        Style="{StaticResource DatePickerStyle}"
+                        Margin="0 0 10 0"
+                        Text="Оберіть дату"/>
+                <ComboBox Style="{StaticResource ComboBoxExtendedStyle}"
+                          SelectedItem="{Binding SelectedHour, Mode=TwoWay}"
+                          Width="60" Height="40"
+                          ItemsSource="{StaticResource HoursArray}"
+                          ItemContainerStyle="{StaticResource TimeComboBoxItemStyle}"/>
+                <TextBlock Text="година" Margin="10 0 10 0" VerticalAlignment="Center"/>
+                <ComboBox Style="{StaticResource ComboBoxExtendedStyle}"
+                          SelectedItem="{Binding SelectedMinute, Mode=TwoWay}"
+                          ItemsSource="{StaticResource MinutesArray}"
+                          Width="60" Height="40"
+                          ItemContainerStyle="{StaticResource TimeComboBoxItemStyle}"/>
+                <TextBlock Text="хвилин"  Margin="10 0 0 0" VerticalAlignment="Center"/>
+            </StackPanel>
+            <Button Content="Зберегти" Margin="0 20 0 0" Height="50"
+                    Command="{Binding SaveNoteCommand}"/>
+        </StackPanel>
+    </Grid>
+</Window>

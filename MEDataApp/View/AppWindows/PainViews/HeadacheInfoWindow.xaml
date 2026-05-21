@@ -1,0 +1,204 @@
+﻿<Window x:Class="MEDataApp.View.AppWindows.PainViews.HeadacheInfoWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MEDataApp.View.AppWindows.PainViews"
+        mc:Ignorable="d"
+        Title="Додати запис" SizeToContent="Height" Width="790" 
+        Background="{StaticResource backgroundColor}"  FontFamily="{StaticResource BaseFontFamily}"
+        ResizeMode="NoResize" WindowStartupLocation="CenterScreen" Loaded="Window_Loaded">
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontFamily" Value="{StaticResource HeaderFontFamily}"/>
+        </Style>
+        <Style x:Key="ComboBoxExtendedStyle" TargetType="ComboBox" BasedOn="{StaticResource ComboBoxBaseStyle}">
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="Height" Value="35"/>
+        </Style>
+        <Style TargetType="ComboBoxItem" BasedOn="{StaticResource ComboBoxItemBaseStyle}">
+            <Setter Property="Width" Value="250"/>
+            <Setter Property="Padding" Value="10"/>
+        </Style>
+        <Style x:Key="TimeComboBoxItemStyle" TargetType="ComboBoxItem" BasedOn="{StaticResource ComboBoxItemBaseStyle}">
+            <Setter Property="Width" Value="60"/>
+            <Setter Property="Padding" Value="10"/>
+        </Style>
+        <Style TargetType="Button" BasedOn="{StaticResource LightButtonStyle}">
+            <Setter Property="FontFamily" Value="{StaticResource HeaderFontFamily}" />
+            <Setter Property="FontSize" Value="19" />
+        </Style>
+        <Style TargetType="DataGridCell">
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Style.Triggers>
+                <Trigger Property="IsSelected"
+                        Value="True">
+                    <Setter Property="Background" Value="White"/>
+                    <Setter Property="Foreground" Value="Black"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style TargetType="TextBlock" x:Key="HCenterCellTextStyle" BasedOn="{StaticResource CenterCellTextStyle}">
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+        </Style>
+        <Style TargetType="DatePicker" x:Key="DatePickerStyle" BasedOn="{StaticResource BaseDatePickerStyle}">
+            <Setter Property="Height" Value="40" />
+            <Setter Property="Width" Value="180" />
+            <Setter Property="FontFamily" Value="{StaticResource HeaderFontFamily}" />
+            <Setter Property="FontSize" Value="19" />
+        </Style>
+        <Style TargetType="Calendar" x:Key="CalendarStyle" BasedOn="{StaticResource BaseCalendarStyle}">
+            <Setter Property="CalendarButtonStyle" Value="{StaticResource BaseCalendarButtonStyle}" />
+            <Setter Property="CalendarDayButtonStyle" Value="{StaticResource BaseCalendarDayButtonStyle}" />
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <StackPanel Margin="30">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Час початку" Margin="0 0 0 10"/>
+                    <StackPanel Orientation="Horizontal" Visibility="Visible">
+                        <DatePicker SelectedDate="{Binding SelectedDate, Mode=TwoWay}"
+                                    
+                            CalendarStyle="{StaticResource CalendarStyle}"
+                            Style="{StaticResource DatePickerStyle}"
+                            Margin="0 0 10 0"
+                            Text="Оберіть дату"/>
+                        <ComboBox Style="{StaticResource ComboBoxExtendedStyle}"
+                              SelectedItem="{Binding SelectedHour, Mode=TwoWay}"
+                              Width="60" Height="40"
+                              ItemsSource="{StaticResource HoursArray}"
+                              ItemContainerStyle="{StaticResource TimeComboBoxItemStyle}"
+                              ToolTip="Обрати години"/>
+                        <TextBlock Text=":" Margin="10 0 10 0" VerticalAlignment="Center"/>
+                        <ComboBox Style="{StaticResource ComboBoxExtendedStyle}"
+                                  SelectedItem="{Binding SelectedMinute, Mode=TwoWay}"
+                                  ItemsSource="{StaticResource MinutesArray}"
+                                  Width="60" Height="40"
+                                  ItemContainerStyle="{StaticResource TimeComboBoxItemStyle}"
+                                  ToolTip="Обрати хвилини"/>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Час кінця" Margin="0 0 0 10"/>
+                    <StackPanel Orientation="Horizontal" Visibility="Visible">
+                        <DatePicker SelectedDate="{Binding SelectedEndDate, Mode=TwoWay}"
+                                    DisplayDateStart="{Binding SelectedDate}"
+                                    CalendarStyle="{StaticResource CalendarStyle}"
+                                    Style="{StaticResource DatePickerStyle}"
+                                    Margin="0 0 10 0"
+                                    Text="Оберіть дату"/>
+                        <ComboBox Style="{StaticResource ComboBoxExtendedStyle}"
+                                  SelectedItem="{Binding SelectedEndHour, Mode=TwoWay}"
+                                  Width="60" Height="40"
+                                  ItemsSource="{StaticResource HoursArray}"
+                                  ItemContainerStyle="{StaticResource TimeComboBoxItemStyle}"
+                                  ToolTip="Обрати години"/>
+                        <TextBlock Text=":" Margin="10 0 10 0" VerticalAlignment="Center"/>
+                        <ComboBox Style="{StaticResource ComboBoxExtendedStyle}"
+                                  SelectedItem="{Binding SelectedEndMinute, Mode=TwoWay}"
+                                  ItemsSource="{StaticResource MinutesArray}"
+                                  Width="60" Height="40"
+                                  ItemContainerStyle="{StaticResource TimeComboBoxItemStyle}"
+                                  ToolTip="Обрати хвилини"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+            <TextBlock Text="Локалізація болю" Margin="0 10 0 10"/>
+            <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="150">
+                <ItemsControl Focusable="False" ItemsSource="{Binding CurrentHeadacheNote.Localities}" Padding="0 10 5 0">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="Black" 
+                                    BorderThickness="1"
+                                    Background="White"
+                                    CornerRadius="10"
+                                    Margin="0 0 10 10"
+                                    Padding="10 5">
+                                <TextBlock Text="{Binding LocalityName}" FontSize="18"/>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+            <Button Content="+" Height="40" Command="{Binding AddLocalityToNoteCommand}"/>
+            <TextBlock Text="Інформація для уточнення" Margin="0 20 0 10"/>
+            <Border Padding="20" BorderThickness="1" BorderBrush="Black">
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel VerticalAlignment="Top" Margin="0 0 40 0">
+                        <TextBlock Text="Інтенсивність"/>
+                        <TextBlock Text="(1 - низька, 3 - висока)" FontSize="17" Margin="0 0 0 10"/>
+                        <ComboBox
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource ComboBoxExtendedStyle}"
+                            Width="200"
+                            ItemsSource="{StaticResource PointOptions}"
+                            SelectedItem="{Binding CurrentHeadacheNote.Intensity, Mode=TwoWay}"
+                            Focusable="True"
+                            IsEditable="False"
+                            IsReadOnly="False"
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center"
+                            ToolTip="Обрати інтенсивність болю"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <CheckBox Content="Нудота"
+                          IsChecked="{Binding CurrentHeadacheNote.IsNausea, Mode=TwoWay}">
+                            <CheckBox.LayoutTransform>
+                                <ScaleTransform ScaleX="1.5" ScaleY="1.5"/>
+                            </CheckBox.LayoutTransform>
+                        </CheckBox>
+                        <CheckBox Content="Аура (?)" 
+                                  ToolTip="Комплекс симптомів, зорові (світлові спалахи, зигзаги, темні плями) та мовні порушення, сенсорні відчуття (оніміння, поколювання)"
+                                  IsChecked="{Binding CurrentHeadacheNote.IsAura, Mode=TwoWay}" 
+                                  Margin="0 10 0 0">
+                            <CheckBox.LayoutTransform>
+                                <ScaleTransform ScaleX="1.5" ScaleY="1.5"/>
+                            </CheckBox.LayoutTransform>
+                        </CheckBox>
+                        <CheckBox Content="Фотофобія (?)" ToolTip="Підвищена чутливість очей до світла"
+                          IsChecked="{Binding CurrentHeadacheNote.IsPhotophobia, Mode=TwoWay}" Margin="0 10 0 0">
+                            <CheckBox.LayoutTransform>
+                                <ScaleTransform ScaleX="1.5" ScaleY="1.5"/>
+                            </CheckBox.LayoutTransform>
+                        </CheckBox>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Margin="60 0 0 0">
+                        <CheckBox Content="Фонофобія (?)" ToolTip="Підвищена чутливість до шуму"
+                          IsChecked="{Binding CurrentHeadacheNote.IsPhonophobia, Mode=TwoWay}">
+                            <CheckBox.LayoutTransform>
+                                <ScaleTransform ScaleX="1.5" ScaleY="1.5"/>
+                            </CheckBox.LayoutTransform>
+                        </CheckBox>
+                        <CheckBox Content="Медикаменти"
+                          IsChecked="{Binding CurrentHeadacheNote.IsMedicaments, Mode=TwoWay}" Margin="0 10 0 0">
+                            <CheckBox.LayoutTransform>
+                                <ScaleTransform ScaleX="1.5" ScaleY="1.5"/>
+                            </CheckBox.LayoutTransform>
+                        </CheckBox>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="Додатковий коментар (не обов'язково)" Margin="0 20 0 10"/>
+            <TextBox Text="{Binding CurrentHeadacheNote.Comments, Mode=TwoWay}"
+                    Height="100" 
+                    Padding="5"
+                    TextWrapping="Wrap"
+                    FontSize="18"/>
+            <Button Content="Зберегти" Margin="0 20 0 0" Height="50"
+                    Command="{Binding SaveNoteCommand}"/>
+        </StackPanel>
+    </Grid>
+</Window>

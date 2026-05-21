@@ -1,0 +1,15 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <SolidColorBrush x:Key="buttonsColor" Color="#a3b899"/>
+    <SolidColorBrush x:Key="borderColor" Color="#667b68" />
+    <SolidColorBrush x:Key="backgroundColor" Color="#fceee9" />
+    <SolidColorBrush x:Key="primaryColor" Color="#dde6d5" />
+    <SolidColorBrush x:Key="primaryHoverColor" Color="#667b68" />
+    <SolidColorBrush x:Key="hoverColor" Color="#f8d3c5" />
+    <SolidColorBrush x:Key="primarySelectedColor" Color="#667b68" />
+    <SolidColorBrush x:Key="accentColor" Color="#fff2cc" />
+    <SolidColorBrush x:Key="superAccentColor" Color="#475648" />
+    <SolidColorBrush x:Key="rowAccentColor" Color="#fae4dc" />
+    <SolidColorBrush x:Key="TranspanentColor" Color="Transparent" />
+</ResourceDictionary>

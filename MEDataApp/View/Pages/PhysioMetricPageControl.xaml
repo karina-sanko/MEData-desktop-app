@@ -1,0 +1,166 @@
+﻿<UserControl x:Class="MEDataApp.View.Pages.PhysioMetricPageControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MEDataApp.View.Pages"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800"
+             FontFamily="{StaticResource BaseFontFamily}" Loaded="UserControl_Loaded">
+
+    <UserControl.Resources>
+        <Style TargetType="Button" x:Key="CategoryButtonStyle" BasedOn="{StaticResource LightButtonStyle}">
+            <Setter Property="FontFamily" Value="{StaticResource HeaderFontFamily}" />
+            <Setter Property="FontSize" Value="19" />
+            <Setter Property="Height" Value="50" />
+            <Setter Property="MinWidth" Value="200" />
+            <Setter Property="Width" Value="Auto" />
+            <Setter Property="Padding" Value="5" />
+        </Style>
+
+        <Style TargetType="Button" x:Key="TimePeriodButtonStyle" BasedOn="{StaticResource LightButtonStyle}">
+            <Setter Property="FontFamily" Value="{StaticResource HeaderFontFamily}" />
+            <Setter Property="FontSize" Value="19" />
+            <Setter Property="Height" Value="35" />
+            <Setter Property="Width" Value="150" />
+        </Style>
+
+        <Style TargetType="DatePicker" x:Key="DatePickerStyle" BasedOn="{StaticResource BaseDatePickerStyle}">
+            <Setter Property="Height" Value="40" />
+            <Setter Property="Width" Value="180" />
+            <Setter Property="FontFamily" Value="{StaticResource HeaderFontFamily}" />
+            <Setter Property="FontSize" Value="19" />
+        </Style>
+        <Style TargetType="Calendar" x:Key="CalendarStyle" BasedOn="{StaticResource BaseCalendarStyle}">
+            <Setter Property="CalendarButtonStyle" Value="{StaticResource BaseCalendarButtonStyle}" />
+            <Setter Property="CalendarDayButtonStyle" Value="{StaticResource BaseCalendarDayButtonStyle}" />
+        </Style>
+
+        <Style TargetType="TextBlock" x:Key="LeftCellTextStyle">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="10 10"/>
+        </Style>
+    </UserControl.Resources>
+    
+    <Grid Background="{StaticResource backgroundColor}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <StackPanel>
+            <TextBlock Text="{Binding CurrentCategory.PMName}" 
+                       FontFamily="{StaticResource HeaderFontFamily}"
+                       FontSize="20"/>
+            <Border BorderThickness="0.5" 
+                    Margin ="0 20 0 0" 
+                    BorderBrush="Black">
+                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" MaxHeight="150" Margin="1">
+                    <ItemsControl ItemsSource="{Binding PhysioMetricTypies}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Content="{Binding PMName}"
+                                        Style="{StaticResource CategoryButtonStyle}"
+                                        HorizontalAlignment="Stretch" 
+                                        VerticalAlignment="Stretch"
+                                        Command="{Binding DataContext.ClickTypeCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                        CommandParameter="{Binding}">
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Border>
+
+            <Grid HorizontalAlignment="Stretch" Margin ="0 10 0 10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Content="Новий запис"
+                        Height="60" Width="250"
+                        HorizontalAlignment="Left"
+                        FontSize="22"
+                        Command="{Binding AddNewNoteCommand}"
+                        Style="{StaticResource TimePeriodButtonStyle}"/>
+
+                <!--Фільтр-->
+                <StackPanel Orientation="Horizontal" 
+                            Grid.Column="1" 
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Center">
+                    <Button Content="За тиждень"
+                            Name="btnWeek"
+                            Click="btnTimeFilter_Click"
+                            Command="{Binding ShowWeekStateCommand}"
+                            Style="{StaticResource TimePeriodButtonStyle}"
+                            Background="{StaticResource buttonsColor}"/>
+                    <Button Content="За місяць"
+                            Name="btnMonth"
+                            Click="btnTimeFilter_Click"
+                            Command="{Binding ShowMonthStateCommand}"
+                            Style="{StaticResource TimePeriodButtonStyle}"
+                            Margin="10 0 10 0"/>
+                    <Button Content="За весь час" 
+                            Name="btnAllTime"
+                            Click="btnTimeFilter_Click"
+                            Command="{Binding ShowAllStateCommand}"
+                            Style="{StaticResource TimePeriodButtonStyle}"/>
+
+                    <!--<ComboBox ItemsSource="{Binding PhysioFilter}" 
+                              SelectedItem="{Binding SelectedFilter}"/>-->
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <DatePicker SelectedDate="{Binding SelectedDate, Mode=TwoWay}"
+                        CalendarStyle="{StaticResource CalendarStyle}"
+                        Style="{StaticResource DatePickerStyle}"
+                        Margin="0 0 10 0"
+                        Text="Оберіть дату"/>
+                    <Button Content="Перейти" 
+                            Command="{Binding SearchDateCommand}"
+                            Style="{StaticResource TimePeriodButtonStyle}" 
+                            Height="40" 
+                            Padding="10 0"
+                            Width="Auto"/>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+        <DataGrid x:Name="dgState" 
+                  ItemsSource="{Binding PhysioMetricView}"
+                  SelectedItem="{Binding SelectedPhysioState, Mode=TwoWay}"
+                  Style="{StaticResource BaseDataGridStyle}"
+                  RowStyle="{StaticResource DataGridRowBaseStyle}"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Stretch"
+                  Grid.Row="1">
+            <DataGrid.GroupStyle>
+                <GroupStyle ContainerStyle="{StaticResource GroupHeaderStyle}"/>
+            </DataGrid.GroupStyle>
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Час" Binding="{Binding OnlyNoteTime, StringFormat='HH:mm'}" Width="Auto"
+                    ElementStyle="{StaticResource CenterCellTextStyle}"/>
+                <DataGridTextColumn Header="Дані"
+                                    Binding="{Binding StringNoteData}" 
+                                    ElementStyle="{StaticResource LeftCellTextStyle}"
+                                    Width="*"/>
+                <DataGridTemplateColumn Width="Auto">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="Деталі" 
+                                    Command="{Binding DataContext.EditNoteCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                    Style="{StaticResource LightButtonStyle}" 
+                                    ToolTip="Переглянути деталі запису" Padding="10 5"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

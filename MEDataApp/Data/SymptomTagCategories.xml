@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ArrayOfString xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <string>Всі</string>
+  <string>Неврологічні</string>
+  <string>Кардіологічні</string>
+  <string>Дихальна система</string>
+  <string>Травна система</string>
+  <string>М’язово-скелетна</string>
+  <string>Психоемоційний стан</string>
+  <string>Шкіра і зовнішній вигляд</string>
+  <string>Алергічні прояви</string>
+  <string>Ендокринні симптоми</string>
+  <string>Загальні</string>
+</ArrayOfString>

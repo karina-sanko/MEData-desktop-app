@@ -1,0 +1,44 @@
+﻿<UserControl x:Class="MEDataApp.View.UserControls.AccountButtonControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MEDataApp.View.UserControls"
+             mc:Ignorable="d" 
+             d:DesignHeight="100" d:DesignWidth="800" 
+             Loaded="UserAccountButton_Loaded"
+             Height="{Binding Height}" Margin="{Binding Margin}">
+    <Grid>
+        <Button x:Name="btnAccount"
+                BorderThickness="1"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Left"
+                VerticalAlignment="Stretch"
+                Command="{Binding ClickAccountCommand}">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Border x:Name="borderAvatar"
+                        Margin="5,0,10,0"
+                        BorderThickness="1"
+                        BorderBrush="Black"
+                        CornerRadius="5"
+                        VerticalAlignment="Center"
+                        Background="{Binding Account.UserColorAvatar}">
+                    <TextBlock x:Name="tbAvatar"
+                               Text="{Binding Account.UserAvatar}"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+                </Border>
+                <TextBlock 
+                    x:Name="tbAvatarName"
+                    Text="{Binding Account.UserName}"
+                    VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <Button.Resources>
+                <Style TargetType="{x:Type Border}">
+                    <Setter Property="CornerRadius" Value="10"/>
+                </Style>
+            </Button.Resources>
+        </Button>
+    </Grid>
+</UserControl>

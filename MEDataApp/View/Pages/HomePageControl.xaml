@@ -1,0 +1,115 @@
+﻿<UserControl x:Class="MEDataApp.View.Pages.HomePageControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MEDataApp.View.Pages"
+             xmlns:usToday="clr-namespace:MEDataApp.View.UserControls.TodayNotesControls"
+             mc:Ignorable="d" Loaded="UserControl_Loaded"
+             d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.Resources>
+        <Style TargetType="Button" BasedOn="{StaticResource LightButtonStyle}">
+            <Setter Property="FontFamily" Value="{StaticResource HeaderFontFamily}" />
+            <Setter Property="FontSize" Value="19" />
+        </Style>
+        <Style TargetType="DatePicker" x:Key="DatePickerStyle" BasedOn="{StaticResource BaseDatePickerStyle}">
+            <Setter Property="Height" Value="40" />
+            <Setter Property="Width" Value="180" />
+            <Setter Property="FontFamily" Value="{StaticResource HeaderFontFamily}" />
+            <Setter Property="FontSize" Value="19" />
+        </Style>
+        <Style TargetType="Calendar" x:Key="CalendarStyle" BasedOn="{StaticResource BaseCalendarStyle}">
+            <Setter Property="CalendarButtonStyle" Value="{StaticResource BaseCalendarButtonStyle}" />
+            <Setter Property="CalendarDayButtonStyle" Value="{StaticResource BaseCalendarDayButtonStyle}" />
+        </Style>
+        <Style TargetType="GroupBox">
+            <Setter Property="FontFamily" Value="{StaticResource HeaderFontFamily}" />
+            <Setter Property="BorderThickness" Value="2" />
+            <Setter Property="FontSize" Value="18" />
+        </Style>
+    </UserControl.Resources>
+    <Grid Background="{StaticResource backgroundColor}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Кнопки + календар -->
+            <RowDefinition Height="*"/>
+            <!-- ScrollViewer з вмістом -->
+        </Grid.RowDefinitions>
+
+        <!-- Верхня панель -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button Content="◀" Height="40" Width="40" Command="{Binding PreviousDayCommand}" ToolTip="Перемкнутися на попередній день"/>
+            <DatePicker SelectedDate="{Binding SelectedDate, Mode=TwoWay}"
+                    CalendarStyle="{StaticResource CalendarStyle}"
+                    Style="{StaticResource DatePickerStyle}"
+                    Margin="10 0"
+                    Text="Оберіть дату"/>
+            <Button Content="▶" Height="40" Width="40" Command="{Binding NextDayCommand}" ToolTip="Перемкнутися на наступний день"/>
+        </StackPanel>
+
+        <!-- Прокручуваний вміст -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0 10 0 0">
+            <StackPanel>
+                <GroupBox Header="Особиста інформація" Padding="10" BorderBrush="{StaticResource borderColor}">
+                    <StackPanel>
+                        <TextBlock>
+                        <Run Text="Ім'я: " FontWeight="Bold"/>
+                        <Run Text="{Binding InfoUser.UserName, Mode=TwoWay}"/>
+                        </TextBlock>
+                        <TextBlock Margin="0 5 0 0">
+                        <Run Text="Дата народження: " FontWeight="Bold"/>
+                        <Run Text="{Binding InfoUser.UserBirthday, StringFormat='{}{0:dd.MM.yyyy}', Mode=TwoWay}"/>
+                        </TextBlock>
+                        <TextBlock Margin="0 5 0 0">
+                        <Run Text="Група крові: " FontWeight="Bold"/>
+                        <Run Text="{Binding InfoUser.UserBloodType, Mode=TwoWay}"/>
+                        </TextBlock>
+                        <TextBlock Margin="0 5 0 0">
+                        <Run Text="Алергії та непереносимості: " FontWeight="Bold"/>
+                        <Run Text="{Binding InfoUser.GetStringIntoleranses, Mode=OneWay}"/>
+                        </TextBlock>
+                    </StackPanel>
+                </GroupBox>
+
+                <ItemsControl Focusable="False" ItemsSource="{Binding PhysioMetricsVM}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <usToday:PhysioTodayControl BorderThickness="1" Margin="0 20 0 0"
+                                                        BorderBrush="{StaticResource borderColor}" MaxHeight="305"></usToday:PhysioTodayControl>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <Grid Visibility="{Binding IsMentalVisible}">
+                    <usToday:MentalTodayControl BorderThickness="1" Margin="0 20 0 0"
+                                                BorderBrush="{StaticResource borderColor}"
+                                                DataContext="{Binding MentalVMForHome}" MaxHeight="305"/>                    
+                </Grid>
+
+                <Grid Visibility="{Binding IsSymptomVisible}">
+                    <usToday:SymptomTodayControl BorderThickness="1" Margin="0 20 0 0"
+                                        BorderBrush="{StaticResource borderColor}"
+                                        DataContext="{Binding SymptomVMForHome}" MaxHeight="305"/>
+                </Grid>
+
+
+                <Grid Visibility="{Binding IsGeneralPainVisible}">
+                    <usToday:GeneralPainTodayControl BorderThickness="1" Margin="0 20 0 0"
+                                        BorderBrush="{StaticResource borderColor}"
+                                        DataContext="{Binding GeneralPainVMForHome}" MaxHeight="305"/>
+                </Grid>
+
+                <Grid Visibility="{Binding IsHeadacheVisible}">
+                    <usToday:HeadacheTodayControl BorderThickness="1" Margin="0 20 0 0"
+                                        BorderBrush="{StaticResource borderColor}"
+                                        DataContext="{Binding HeadacheVMForHome}" MaxHeight="315"/>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

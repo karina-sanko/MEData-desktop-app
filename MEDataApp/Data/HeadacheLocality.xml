@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ArrayOfHeadacheLocality xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<HeadacheLocality>
+		<LocalityName>Вся голова</LocalityName>
+	</HeadacheLocality>
+	<HeadacheLocality>
+		<LocalityName>Центр голови</LocalityName>
+	</HeadacheLocality>
+	<HeadacheLocality>
+		<LocalityName>Лоб</LocalityName>
+	</HeadacheLocality>
+	<HeadacheLocality>
+		<LocalityName>Область навколо очей</LocalityName>
+	</HeadacheLocality>
+	<HeadacheLocality>
+		<LocalityName>Обличчя</LocalityName>
+	</HeadacheLocality>
+	<HeadacheLocality>
+		<LocalityName>Перенісся</LocalityName>
+	</HeadacheLocality>
+	<HeadacheLocality>
+		<LocalityName>Права скроня</LocalityName>
+	</HeadacheLocality>
+	<HeadacheLocality>
+		<LocalityName>Ліва скроня</LocalityName>
+	</HeadacheLocality>
+	<HeadacheLocality>
+		<LocalityName>Праве око</LocalityName>
+	</HeadacheLocality>
+	<HeadacheLocality>
+		<LocalityName>Ліве око</LocalityName>
+	</HeadacheLocality>
+	<HeadacheLocality>
+		<LocalityName>Права сторона голови</LocalityName>
+	</HeadacheLocality>
+	<HeadacheLocality>
+		<LocalityName>Ліва сторона голови</LocalityName>
+	</HeadacheLocality>
+	<HeadacheLocality>
+		<LocalityName>Тім’я</LocalityName>
+	</HeadacheLocality>
+	<HeadacheLocality>
+		<LocalityName>Верхівка голови</LocalityName>
+	</HeadacheLocality>
+	<HeadacheLocality>
+		<LocalityName>Потилиця</LocalityName>
+	</HeadacheLocality>
+	<HeadacheLocality>
+		<LocalityName>Ззаду в шиї</LocalityName>
+	</HeadacheLocality>
+</ArrayOfHeadacheLocality>

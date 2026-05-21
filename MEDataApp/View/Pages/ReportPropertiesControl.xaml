@@ -1,0 +1,142 @@
+﻿<UserControl x:Class="MEDataApp.View.Pages.ReportPropertiesControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MEDataApp.View.Pages"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800" FontFamily="{StaticResource BaseFontFamily}" Loaded="UserControl_Loaded">
+    <UserControl.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource HeaderFontFamily}" />
+            <Setter Property="FontSize" Value="21" />
+        </Style>
+        <Style TargetType="Button" BasedOn="{StaticResource LightButtonStyle}">
+            <Setter Property="FontFamily" Value="{StaticResource HeaderFontFamily}" />
+            <Setter Property="FontSize" Value="19" />
+            <Setter Property="Height" Value="40" />
+        </Style>
+        <Style TargetType="DatePicker" x:Key="DatePickerStyle" BasedOn="{StaticResource BaseDatePickerStyle}">
+            <Setter Property="Height" Value="40" />
+            <Setter Property="Width" Value="180" />
+            <Setter Property="FontFamily" Value="{StaticResource HeaderFontFamily}" />
+            <Setter Property="FontSize" Value="19" />
+        </Style>
+        <Style TargetType="Calendar" x:Key="CalendarStyle" BasedOn="{StaticResource BaseCalendarStyle}">
+            <Setter Property="CalendarButtonStyle" Value="{StaticResource BaseCalendarButtonStyle}" />
+            <Setter Property="CalendarDayButtonStyle" Value="{StaticResource BaseCalendarDayButtonStyle}" />
+        </Style>
+
+    </UserControl.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Background="{StaticResource backgroundColor}">
+            <TextBlock Text="Налаштування звіту" FontSize="23" HorizontalAlignment="Center"></TextBlock>
+            <StackPanel>
+                <TextBlock Text="Оберіть період" Margin="0 20 0 10"></TextBlock>
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel>
+                        <TextBlock Text="Початок" FontSize="20"></TextBlock>
+                        <DatePicker SelectedDate="{Binding Property.SelectedStartDate, Mode=TwoWay}"
+                        CalendarStyle="{StaticResource CalendarStyle}"
+                        Style="{StaticResource DatePickerStyle}"
+                        Margin="0 0 30 0"
+                        Text="Оберіть дату"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="Кінець" FontSize="20"></TextBlock>
+                        <DatePicker SelectedDate="{Binding Property.SelectedEndDate, Mode=TwoWay}"
+                        CalendarStyle="{StaticResource CalendarStyle}"
+                        Style="{StaticResource DatePickerStyle}"
+                        Margin="0 0 10 0"
+                        Text="Оберіть дату"/>
+                    </StackPanel>
+                </StackPanel>
+                <TextBlock Text="Оберіть розділи" Margin="0 10"></TextBlock>
+                <Expander Header="Інформація з профілю" FontSize="19">
+                    <StackPanel>
+                        <CheckBox FontSize="12"
+                        Margin="0 5 0 0"
+                        Content="Група крові" 
+                        IsChecked="{Binding Property.IsBloodTypeChecked, Mode=OneWayToSource}">
+                            <CheckBox.LayoutTransform>
+                                <ScaleTransform ScaleX="1.5" ScaleY="1.5"/>
+                            </CheckBox.LayoutTransform>
+                        </CheckBox>
+                        <CheckBox FontSize="12"
+                        Margin="0 5 0 0"
+                        Content="Погані звички" 
+                        IsChecked="{Binding Property.IsAddBadHabits, Mode=OneWayToSource}">
+                            <CheckBox.LayoutTransform>
+                                <ScaleTransform ScaleX="1.5" ScaleY="1.5"/>
+                            </CheckBox.LayoutTransform>
+                        </CheckBox>
+                        <CheckBox FontSize="12"
+                        Margin="0 5 0 0"
+                        Content="Хвороби і діагнози" 
+                        IsChecked="{Binding Property.IsAddSickness, Mode=OneWayToSource}">
+                            <CheckBox.LayoutTransform>
+                                <ScaleTransform ScaleX="1.5" ScaleY="1.5"/>
+                            </CheckBox.LayoutTransform>
+                        </CheckBox>
+                        <CheckBox FontSize="12"
+                        Margin="0 5 0 0"
+                        Content="Алергії і непереносимості" 
+                        IsChecked="{Binding Property.IsAddIntolerance, Mode=OneWayToSource}">
+                            <CheckBox.LayoutTransform>
+                                <ScaleTransform ScaleX="1.5" ScaleY="1.5"/>
+                            </CheckBox.LayoutTransform>
+                        </CheckBox>
+                    </StackPanel>
+
+                </Expander>
+                <Expander Header="Вимірювані показники" FontSize="19" Margin="0 10 0 0">
+                    <ItemsControl ItemsSource="{Binding PhysioMetricTypies}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox FontSize="12"
+                                  Margin="0 5 0 0"
+                                  Content="{Binding PMName}" 
+                                  Command="{Binding DataContext.ToggleMetricCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                  CommandParameter="{Binding}">
+                                    <CheckBox.LayoutTransform>
+                                        <ScaleTransform ScaleX="1.5" ScaleY="1.5"/>
+                                    </CheckBox.LayoutTransform>
+                                </CheckBox>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Expander>
+                <CheckBox Content="Психічний стан"
+                  FontSize="13"
+                  IsChecked="{Binding Property.IsMentalStateChecked, Mode=OneWayToSource}" 
+                  Margin="0 10 0 0">
+                    <CheckBox.LayoutTransform>
+                        <ScaleTransform ScaleX="1.5" ScaleY="1.5"/>
+                    </CheckBox.LayoutTransform>
+                </CheckBox>
+                <CheckBox Content="Симптоми"
+                  FontSize="13"
+                  IsChecked="{Binding Property.IsSymptomChecked, Mode=OneWayToSource}" Margin="0 10 0 0">
+                    <CheckBox.LayoutTransform>
+                        <ScaleTransform ScaleX="1.5" ScaleY="1.5"/>
+                    </CheckBox.LayoutTransform>
+                </CheckBox>
+                <CheckBox Content="Біль всього тіла"
+                  FontSize="13"
+                  IsChecked="{Binding Property.IsPainChecked, Mode=OneWayToSource}" Margin="0 10 0 0">
+                    <CheckBox.LayoutTransform>
+                        <ScaleTransform ScaleX="1.5" ScaleY="1.5"/>
+                    </CheckBox.LayoutTransform>
+                </CheckBox>
+                <CheckBox Content="Щоденник головного болю"
+                  FontSize="13"
+                  IsChecked="{Binding Property.IsHeadacheChecked, Mode=OneWayToSource}" Margin="0 10 0 0">
+                    <CheckBox.LayoutTransform>
+                        <ScaleTransform ScaleX="1.5" ScaleY="1.5"/>
+                    </CheckBox.LayoutTransform>
+                </CheckBox>
+                <Button Margin="0 20" Content="Генерувати" Width="250" Command="{Binding GenerateReportCommand}"/>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

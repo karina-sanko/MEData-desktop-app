@@ -1,0 +1,113 @@
+﻿<Window x:Class="MEDataApp.View.AppWindows.LoginAndRegistration.AcountPropertiesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MEDataApp.View.AppWindows.LoginAndRegistration"
+        mc:Ignorable="d"  WindowStartupLocation="CenterScreen" WindowState="Maximized"
+        Title="Налаштування головної сторінки" Height="600" Width="800" Background="{StaticResource backgroundColor}">
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontFamily" Value="{StaticResource HeaderFontFamily}"/>
+        </Style>
+        <Style TargetType="Button" BasedOn="{StaticResource LightButtonStyle}">
+            <Setter Property="FontFamily" Value="{StaticResource HeaderFontFamily}" />
+            <Setter Property="FontSize" Value="19" />
+        </Style>
+    </Window.Resources>
+    
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel>
+            <TextBlock Text="Вітаю, ваш акаунт успішно створено!" FontSize="22" HorizontalAlignment="Center"></TextBlock>
+            <TextBlock Text="Тепер налаштуймо вашу головну сторінку!" FontSize="22" HorizontalAlignment="Center"></TextBlock>
+            <TextBlock Text="Оберіть показники, записи яких ви будете виконувати найчастіше" FontSize="18" HorizontalAlignment="Center"></TextBlock>
+        </StackPanel>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Grid.Row="1" Padding="20">
+            <StackPanel>
+                <Expander Header="Вимірювані показники" FontSize="19" Margin="0 10 0 0">
+                        <ItemsControl ItemsSource="{Binding PhysioMetricTypies}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <CheckBox FontSize="12"
+                                              Margin="0 5 0 0"
+                                              IsChecked="{Binding IsSelected}"
+                                              Content="{Binding PMName}">
+                                        <CheckBox.LayoutTransform>
+                                            <ScaleTransform ScaleX="1.5" ScaleY="1.5"/>
+                                        </CheckBox.LayoutTransform>
+                                    </CheckBox>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Expander>
+                    <CheckBox Content="Психічний стан"
+                  FontSize="13"
+                  IsChecked="{Binding IsMentalStateChecked, Mode=TwoWay}" 
+                  Margin="0 10 0 0">
+                        <CheckBox.LayoutTransform>
+                            <ScaleTransform ScaleX="1.5" ScaleY="1.5"/>
+                        </CheckBox.LayoutTransform>
+                    </CheckBox>
+                    <CheckBox Content="Симптоми"
+                  FontSize="13"
+                  IsChecked="{Binding IsSymptomChecked, Mode=TwoWay}" Margin="0 10 0 0">
+                        <CheckBox.LayoutTransform>
+                            <ScaleTransform ScaleX="1.5" ScaleY="1.5"/>
+                        </CheckBox.LayoutTransform>
+                    </CheckBox>
+                    <CheckBox Content="Біль всього тіла"
+                  FontSize="13"
+                  IsChecked="{Binding IsPainChecked, Mode=TwoWay}" Margin="0 10 0 0">
+                        <CheckBox.LayoutTransform>
+                            <ScaleTransform ScaleX="1.5" ScaleY="1.5"/>
+                        </CheckBox.LayoutTransform>
+                    </CheckBox>
+                    <CheckBox Content="Щоденник головного болю"
+                  FontSize="13"
+                  IsChecked="{Binding IsHeadacheChecked, Mode=TwoWay}" Margin="0 10 0 0">
+                        <CheckBox.LayoutTransform>
+                            <ScaleTransform ScaleX="1.5" ScaleY="1.5"/>
+                        </CheckBox.LayoutTransform>
+                    </CheckBox>
+                </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" Margin="0 10 0 0" BorderThickness="0 1" BorderBrush="{StaticResource borderColor}" Padding ="10">
+            <StackPanel >
+                <TextBlock Text="Якщо ви забажаєте змінити налаштування, ви завжди зможете зробити це за допомогою кнопок у правому верхньому кутку застосунка" 
+                           TextWrapping="Wrap" />
+                <StackPanel Orientation="Horizontal" Margin="10">
+                    <Border Height="50" Width="50" Background="{StaticResource primaryColor}" BorderBrush="{StaticResource borderColor}" BorderThickness="1">
+                        <TextBlock Text="✎" TextAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource superAccentColor}"/>
+                    </Border>
+                    <TextBlock Text=" - налаштування головної сторінки" TextAlignment="Center" VerticalAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="10">
+                    <Border Height="50" Width="50" Background="{StaticResource primaryColor}" BorderBrush="{StaticResource borderColor}" BorderThickness="1">
+                        <TextBlock Text="☻" FontSize="35" TextAlignment="Center" Foreground="{StaticResource superAccentColor}"/>
+                    </Border>
+                    <TextBlock Text=" - інформація про акаунт" TextAlignment="Center" VerticalAlignment="Center"/>
+                </StackPanel>
+            </StackPanel>            
+        </Border>
+        <Grid Grid.Row="3" Margin="20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+
+            <Button Content="Пропустити" Height="50" Width="300" Margin="10 0" Command="{Binding SkipCommand}"/>
+            <Button Content="Зберегти" Grid.Column="1" Height="50" Width="300" Command="{Binding SavePropertyCommand}"/>
+        </Grid>
+
+    </Grid>
+</Window>

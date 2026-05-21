@@ -1,0 +1,183 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Style TargetType="{x:Type DatePicker}"
+           x:Key="BaseDatePickerStyle">
+        <Setter Property="Foreground" Value="Black" />
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="2"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type DatePicker}">
+                    <Border BorderBrush="{StaticResource borderColor}" 
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            Background="{StaticResource primaryColor}"
+                            Padding="{TemplateBinding Padding}">
+                        <Grid KeyboardNavigation.TabNavigation="Continue"
+                              KeyboardNavigation.DirectionalNavigation="Contained">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <!-- TextBox -->
+                            <DatePickerTextBox x:Name="PART_TextBox"
+                                               Grid.Column="0"
+                                               Background="{StaticResource primaryColor}"
+                                               Foreground="{TemplateBinding Foreground}"
+                                               HorizontalContentAlignment="Left"
+                                               VerticalContentAlignment="Center"
+                                               BorderThickness="0"
+                                               Padding="4"
+                                               Focusable="False"
+                                               IsReadOnly="True">
+                                <DatePickerTextBox.Style>
+                                    <Style TargetType="DatePickerTextBox">
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="DatePickerTextBox">
+                                                    <Grid>
+                                                        <TextBox x:Name="PART_TextBox"
+                                                                 Text="{TemplateBinding Text}"
+                                                                 VerticalAlignment="Center"
+                                                                 Background="{TemplateBinding Background}"
+                                                                 BorderThickness="0"
+                                                                 Foreground="{TemplateBinding Foreground}"
+                                                                 Padding="{TemplateBinding Padding}" Focusable="False" />
+                                                        <TextBlock x:Name="Watermark"
+                                                                   Text="Оберіть дату"
+                                                                   Padding="5 0"
+                                                                   VerticalAlignment="Center"
+                                                                   IsHitTestVisible="False"
+                                                                   Visibility="Collapsed"/>
+                                                    </Grid>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="Text" Value="">
+                                                            <Setter TargetName="Watermark" Property="Visibility" Value="Visible"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </DatePickerTextBox.Style>
+                            </DatePickerTextBox>
+
+                            <!-- Button -->
+                            <Button x:Name="PART_Button"
+                                    Style="{StaticResource BlackButtonStyle}"
+                                    Grid.Column="1"
+                                    Margin="2,0,2,0"
+                                    Background="{StaticResource buttonsColor}"
+                                    BorderBrush="{StaticResource borderColor}"
+                                    BorderThickness="1"
+                                    Focusable="True"
+                                    IsTabStop="True"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Content="▼"
+                                    ToolTip="Відкрити календар">
+                            </Button>
+
+                            <!-- Popup for Calendar -->
+                            <Popup x:Name="PART_Popup"
+                                   Placement="Bottom"
+                                   PlacementTarget="{Binding ElementName=PART_TextBox}"
+                                   StaysOpen="False"
+                                   AllowsTransparency="True"
+                                   Focusable="True" />
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="Calendar" x:Key="BaseCalendarStyle">
+        <Setter Property="FontFamily" Value="{StaticResource HeaderFontFamily}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Calendar">
+                    <Border Background="{StaticResource backgroundColor}"
+                            BorderBrush="{StaticResource borderColor}"
+                            BorderThickness="1"
+                            Padding="4">
+                        <Grid>
+                            <CalendarItem x:Name="PART_CalendarItem"
+                                          Background="{StaticResource primaryColor}"
+                                          BorderBrush="{StaticResource borderColor}"
+                                          BorderThickness="1" />
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    
+    <!--<Style TargetType="CalendarDayButton" x:Key="BaseCalendarDayButtonStyle">
+        <Setter Property="Background" Value="{StaticResource primaryColor}" />
+        <Setter Property="BorderBrush" Value="{StaticResource borderColor}" />
+        <Setter Property="BorderThickness" Value="0.5" />
+        <Setter Property="Margin" Value="1" />
+        <Setter Property="Padding" Value="4,2" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="CalendarDayButton">
+                    <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="2">
+                        <ContentPresenter HorizontalAlignment="Center"
+                            VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>-->
+
+    <!-- Стиль для днів календаря -->
+    <Style TargetType="CalendarDayButton" x:Key="BaseCalendarDayButtonStyle">
+        <Setter Property="FontSize" Value="18"/>
+        <Setter Property="Padding" Value="3"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Background" Value="{StaticResource primaryColor}"/>
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="BorderBrush" Value="{StaticResource borderColor}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Style.Triggers>
+            <Trigger Property="IsToday" Value="True">
+                <Setter Property="Background" Value="{StaticResource primaryHoverColor}"/>
+                <Setter Property="Foreground" Value="Black"/>
+            </Trigger>
+            <Trigger Property="IsFocused" Value="True">
+                <Setter Property="Background" Value="{StaticResource primaryHoverColor}"/>
+                <Setter Property="Foreground" Value="Black"/>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background" Value="{StaticResource primaryHoverColor}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Стиль для кнопок навігації календаря -->
+    <Style TargetType="CalendarButton" x:Key="BaseCalendarButtonStyle">
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="Padding" Value="8"/>
+        <Setter Property="Background" Value="{StaticResource primaryColor}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource borderColor}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{StaticResource hoverColor}"/>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background" Value="{StaticResource primaryHoverColor}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+
+
+</ResourceDictionary>
